@@ -1,0 +1,21 @@
+[Unit]
+Description=AllSkyCamera controller (watchdog heartbeat, sensors, heater/fan, lens cover)
+After=network-online.target mosquitto.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+User=allsky
+Group=allsky
+SupplementaryGroups=gpio i2c
+# ~/.local has an indi-allsky.pth that would pull indi-allsky's venv into ours.
+Environment=PYTHONNOUSERSITE=1
+ExecStart=/opt/allsky-controller/venv/bin/allsky-controller --config /etc/allsky-controller/config.toml
+Restart=always
+RestartSec=2
+# SIGTERM: outputs off, then the heartbeat stops and the board drops actuator power.
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

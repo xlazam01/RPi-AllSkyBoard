@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllSky Archive</title>
+<style>
+  :root {
+    --bg: #07090f; --panel: #0f1420; --panel2: #141b2b; --line: #222c42; --text: #d8dee9; --muted: #7d889e;
+    --accent: #6cb6ff; --ok: #4fd18b; --warn: #f2b84b; --night: #b48cff; --day: #f2b84b;
+  }
+  body.night {
+    --bg: #000; --panel: #0d0000; --panel2: #140000; --line: #2a0505; --text: #d23030; --muted: #8a1d1d;
+    --accent: #ff3b3b; --ok: #c42a2a; --warn: #e03a3a; --night: #e04040; --day: #a01818;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 16px;
+           border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  h1 { font-size: 17px; margin: 0; letter-spacing: .04em; font-weight: 600; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .nav { color: var(--muted); }
+  .tools { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+           border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  a { color: var(--accent); }
+  main { padding: 16px; max-width: 1500px; margin: 0 auto; display: grid; gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 10px;
+             font-weight: 600; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .player { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  @media (max-width: 900px) { .player { grid-template-columns: minmax(0, 1fr); } }
+  video { width: 100%; display: block; border-radius: 10px; background: #000; aspect-ratio: 16/9; }
+  .side { display: grid; gap: 10px; align-content: start; }
+  .side img { width: 100%; display: block; border-radius: 10px; background: #000; }
+  .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 2px 0 4px; }
+  .keofull { width: 100%; height: 200px; object-fit: fill; display: block; border-radius: 8px; background: #000;
+             cursor: zoom-in; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; }
+  .links a, .chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none;
+                    background: var(--panel2); white-space: nowrap; }
+  .month { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 6px 2px -6px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .sess { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer;
+          text-align: left; display: block; width: 100%; color: inherit; }
+  .sess:hover, .sess.sel { border-color: var(--accent); }
+  .sess img { width: 100%; height: 64px; object-fit: fill; display: block; border-radius: 6px; background: #000; }
+  .sess .noimg { height: 64px; border-radius: 6px; background: var(--panel2); display: grid; place-items: center;
+                 color: var(--muted); font-size: 12px; }
+  .sess .t { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-weight: 600; }
+  .sess .m { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .tag.n { color: var(--night); } .tag.d { color: var(--day); }
+  .empty { color: var(--muted); padding: 20px; text-align: center; }
+  body.night img, body.night video { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(.8); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 16px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ALLSKY <span>archive</span></h1>
+  <div class="nav"><a href="./">← Dashboard</a> · <a href="/indi-allsky/">indi-allsky</a></div>
+  <div class="tools">
+    <button data-f="night" class="on">Nights</button><button data-f="day">Days</button><button data-f="all">All</button>
+    <button id="night" title="Red night mode">☾ Night</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="playercard">
+    <h2><span id="ptitle">–</span><span id="pmeta"></span></h2>
+    <div class="player">
+      <div>
+        <video id="video" controls playsinline preload="metadata"></video>
+        <div id="novideo" class="empty" style="display:none">No timelapse for this session.</div>
+      </div>
+      <div class="side" id="trails"></div>
+    </div>
+    <div class="label" style="margin-top:14px">Keogram</div>
+    <a id="keolink" target="_blank"><img id="keo" class="keofull" alt="Keogram"></a>
+    <div class="links" id="plinks"></div>
+  </section>
+  <div id="list"></div>
+</main>
+<footer>allsky-controller · archive refreshed every 10 min from indi-allsky · <span id="upd">–</span></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+let sessions = [], filter = load("allsky-archive-filter") || "night", sel = null;
+
+const key = s => `${s.date}-${s.night ? "night" : "day"}`;
+const day = (d, opt) => new Date(d + "T12:00:00").toLocaleDateString([], opt);
+function addDay(d) { const t = new Date(d + "T12:00:00"); t.setDate(t.getDate() + 1); return t.toISOString().slice(0, 10); }
+function title(s) {
+  if (!s.night) return day(s.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  return `${day(s.date, { weekday: "short", day: "numeric" })} → ${day(addDay(s.date), { weekday: "short", day: "numeric", month: "short", year: "numeric" })}`;
+}
+const mb = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : (b / 1e6).toFixed(0) + " MB";
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+function meta(s) {
+  const t = s.timelapse, parts = [];
+  if (t) parts.push(`${t.frames} frames`, mmss(t.duration_s || 0), mb(t.size));
+  else if (s.keogram) parts.push(`${s.keogram.frames} frames`);
+  return parts.join(" · ");
+}
+
+function setNight(on) {
+  document.body.classList.toggle("night", on);
+  $("night").classList.toggle("on", on);
+  store("allsky-night", on ? "1" : "0");
+}
+$("night").onclick = () => setNight(!document.body.classList.contains("night"));
+document.querySelectorAll("button[data-f]").forEach(b => b.onclick = () => {
+  filter = b.dataset.f; store("allsky-archive-filter", filter); renderList();
+});
+
+function shown() { return sessions.filter(s => filter === "all" || (filter === "night") === s.night); }
+
+function renderList() {
+  document.querySelectorAll("button[data-f]").forEach(x => x.classList.toggle("on", x.dataset.f === filter));
+  const list = shown();
+  if (!list.length) { $("list").innerHTML = `<div class="empty">No sessions in the archive yet.</div>`; return; }
+  let html = "", month = null, open = false;
+  for (const s of list) {
+    const m = s.date.slice(0, 7);
+    if (m !== month) {
+      if (open) html += "</div>";
+      month = m; open = true;
+      html += `<div class="month">${day(s.date, { month: "long", year: "numeric" })}</div><div class="grid" style="margin-top:12px">`;
+    }
+    const k = s.keogram, img = k ? `<img loading="lazy" src="${esc(k.thumb || k.url)}" alt="">` : `<div class="noimg">no keogram</div>`;
+    html += `<button class="sess${sel && key(sel) === key(s) ? " sel" : ""}" data-k="${key(s)}">${img}` +
+            `<div class="t"><span>${esc(title(s))}</span><span class="tag ${s.night ? "n" : "d"}">${s.night ? "night" : "day"}</span></div>` +
+            `<div class="m">${esc(meta(s))}${s.startrail ? " · trails" : ""}</div></button>`;
+  }
+  $("list").innerHTML = html + (open ? "</div>" : "");
+  document.querySelectorAll(".sess").forEach(b => b.onclick = () => {
+    select(sessions.find(s => key(s) === b.dataset.k), true);
+  });
+}
+
+function select(s, scroll) {
+  if (!s) return;
+  sel = s;
+  history.replaceState(null, "", "#" + key(s));
+  $("ptitle").textContent = `${title(s)} · ${s.night ? "night" : "day"}`;
+  $("pmeta").textContent = meta(s);
+  const v = $("video"), t = s.timelapse;
+  if (t) {
+    if (v.dataset.u !== t.url) { v.src = t.url; v.dataset.u = t.url; }
+    v.style.display = ""; $("novideo").style.display = "none";
+  } else { v.removeAttribute("src"); v.dataset.u = ""; v.load(); v.style.display = "none"; $("novideo").style.display = ""; }
+  const k = s.keogram;
+  $("keo").style.display = k ? "" : "none";
+  if (k) { $("keo").src = k.url; $("keolink").href = k.url; }
+  let side = "";
+  if (s.startrail) side += `<div class="label">Star trails</div><a href="${esc(s.startrail.url)}" target="_blank">` +
+                           `<img src="${esc(s.startrail.thumb || s.startrail.url)}" alt="Star trails"></a>`;
+  $("trails").innerHTML = side || `<div class="empty">No star trails for this session.</div>`;
+  const links = [];
+  if (t) links.push(`<a href="${esc(t.url)}" download>⬇ timelapse (${mb(t.size)})</a>`);
+  if (k) links.push(`<a href="${esc(k.url)}" target="_blank">keogram full size</a>`);
+  if (s.startrail) links.push(`<a href="${esc(s.startrail.url)}" target="_blank">star trails full size</a>`);
+  if (s.startrail_video) links.push(`<a href="${esc(s.startrail_video.url)}" target="_blank">▶ star-trail timelapse</a>`);
+  $("plinks").innerHTML = links.join("");
+  document.querySelectorAll(".sess").forEach(b => b.classList.toggle("sel", b.dataset.k === key(s)));
+  if (scroll) $("playercard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function refresh() {
+  let ar;
+  try {
+    const r = await fetch("archive.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw r.status;
+    ar = await r.json();
+  } catch (e) { if (!sessions.length) $("list").innerHTML = `<div class="empty">archive.json not available yet.</div>`; return; }
+  sessions = ar.sessions || [];
+  $("upd").textContent = "updated " + new Date(ar.unix * 1000).toLocaleString();
+  renderList();
+  if (!sel) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const first = sessions.find(s => key(s) === h) || shown()[0] || sessions[0];
+    if (first && filter !== "all" && (filter === "night") !== first.night) { filter = "all"; renderList(); }
+    select(first, false);
+  }
+}
+
+if (load("allsky-night") === "1") setNight(true);
+refresh();
+setInterval(refresh, 600000);
+</script>
+</body>
+</html>

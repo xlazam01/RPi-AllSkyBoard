@@ -1,0 +1,24 @@
+# KiCad local state, backups, locks
+*.kicad_prl
+**/*-backups/
+**/.history/
+*.lck
+fp-info-cache
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / logs
+.DS_Store
+*.log
+
+# Claude Code agent worktrees
+.claude/worktrees/
+
+# Agent files stay local (CLAUDE.md, .claude/) - never in the repo
+/CLAUDE.md
+/.claude/
+*.egg-info/
+build/

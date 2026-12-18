@@ -1,0 +1,19 @@
+# /etc/allsky-controller/config.toml — only what differs from the defaults in allsky_controller/config.py.
+# Unknown keys are an error, so typos fail at start.
+
+[site]
+latitude = 51.48       # Greenwich: put your own site here
+longitude = 0.0        # east is positive
+
+[heater]
+enabled = true         # 6 W / 12 V heater on J40 (2026-12-16); false if none is fitted
+
+[cover]
+enabled = true
+open_us = 1000         # calibrate on the real cover
+closed_us = 2000
+close_sun_alt_deg = -3.0
+
+[fan]
+cpu_on_c = 65.0
+cpu_off_c = 58.0

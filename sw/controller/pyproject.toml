@@ -1,0 +1,20 @@
+[project]
+name = "allsky-controller"
+version = "0.1.0"
+description = "Controller service for the AllSkyCamera board: watchdog heartbeat, sensors, heater/fan policy, lens cover, MQTT"
+requires-python = ">=3.11"
+dependencies = ["paho-mqtt>=2.0", "smbus2>=0.4", "gpiod>=2.1"]
+# gpiod: libgpiod v2 Python bindings, built in the venv (Debian's python3-libgpiod is the old v1 API).
+
+[project.scripts]
+allsky-controller = "allsky_controller.service:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["allsky_controller"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

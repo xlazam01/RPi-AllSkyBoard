@@ -1,0 +1,1 @@
+^sw/indi-allsky/apply_overlay_config\.py:HOOK_PATH = ".home.allsky.indi-allsky-hooks.status_hook\.py"

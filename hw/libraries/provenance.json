@@ -1,0 +1,311 @@
+{
+  "installed_bundle": "KiCad 10.0.0",
+  "policy": "Use exact KiCad library symbols/footprints; pin-compatible library siblings or derived copies only with recorded basis; no authored drawings",
+  "dependencies": [
+    {
+      "path": "libraries/symbols/74xGxx.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/74xGxx.kicad_sym",
+      "source_sha256": "5bad2387ab24a71cff0a43562218f21e047f421e4f7ddf9e610e77ceb7baac0f",
+      "selected": [
+        "74LVC1G125",
+        "74AHCT1G125",
+        "74AUC1G74",
+        "74AUP1G74",
+        "74LVC1G08",
+        "74LVC1G17",
+        "74LVC2G14"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "02045e460f3d3f4610f68a37f1d6c1dcabc906f012b983d858cfc77d5300c6b3"
+    },
+    {
+      "path": "libraries/symbols/74xx.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/74xx.kicad_sym",
+      "source_sha256": "0a08164392c5c80daa0127f23120eb04cd12c860d028a45c5360c770e3959bad",
+      "selected": [
+        "74LS123",
+        "74HC123"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "8fad686c37f5cbe49eca81cbe4c8556ee27f7f414e4f5e17a2dd1e3af9bca162"
+    },
+    {
+      "path": "libraries/symbols/Connector.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Connector.kicad_sym",
+      "source_sha256": "e262fd3c083bc23fada1d5e00b81cd7732aff954a478f84c83e91f6f4bf5a546",
+      "selected": [
+        "TestPoint"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "e60dc5cb46111a66171e4b7d6ded09e32a6c20795db9dea5fba3783e93e85250"
+    },
+    {
+      "path": "libraries/symbols/Connector_Generic.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Connector_Generic.kicad_sym",
+      "source_sha256": "b40057d620867e58e8c3d1be9ab822bba6955e76ccfc566fd0945eedcf527fd3",
+      "selected": [
+        "Conn_01x02",
+        "Conn_01x03",
+        "Conn_01x04",
+        "Conn_01x05",
+        "Conn_02x20_Odd_Even"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "85698cc8fd348754c783b2299f82e1afc1714b1819ba56e6c70dc839a2bb1318"
+    },
+    {
+      "path": "libraries/symbols/Device.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Device.kicad_sym",
+      "source_sha256": "b7baf3f8561add51df277d49eb6267c4d149957c9888f238dbd6335f9bdf7764",
+      "selected": [
+        "C",
+        "D_Zener",
+        "L",
+        "R"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "588664dbcfa21507b6019d6b7797d8422608b6e3a9b236cab8cb84f58ec37b2e"
+    },
+    {
+      "path": "libraries/symbols/Regulator_Linear.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Regulator_Linear.kicad_sym",
+      "source_sha256": "5d8888a3c00efade1efc375fb4b9a625e2da8e94428d648cadb5ceb70fa376c5",
+      "selected": [
+        "TLV70012_SOT23-5",
+        "TLV70033_SOT23-5"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "6b42bfe17046b0d7fe985e461a92322a8c44202977b277c7bd40d0ab4b6ea8f9"
+    },
+    {
+      "path": "libraries/symbols/Regulator_Switching.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Regulator_Switching.kicad_sym",
+      "source_sha256": "8f0fbf53128edd2886569673e97e5f0cb3edc0834f324b0754f5d691df9b9c8c",
+      "selected": [
+        "AP63200WU",
+        "AP63205WU"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "02012401496d6560b4f52bc5f255b2907899c9c0d3135411ac1b38edf657510a"
+    },
+    {
+      "path": "libraries/symbols/Transistor_Array.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Transistor_Array.kicad_sym",
+      "source_sha256": "fb8b917103cfe1c1e5ccd3b78383fb7259d1af8333a2fab36f66b6b307af9801",
+      "selected": [
+        "ULN2003",
+        "ULN2003A"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "15565bd1dc737397a5b55b8854c816f30e54bdfdb63a3206ab4f6327275bdc07"
+    },
+    {
+      "path": "libraries/symbols/Transistor_FET.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/Transistor_FET.kicad_sym",
+      "source_sha256": "99c4653189a98cb28548381fd1c02b889df3fe53c4c40038b2ec3cd60d039bba",
+      "selected": [
+        "Q_NMOS_GSD",
+        "AO3400A",
+        "IRF7404"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "c5210058e2e71d4dba0f3fbf72f278d223579fcc378e9fba380d5b94088bdc2f"
+    },
+    {
+      "path": "libraries/symbols/power.kicad_sym",
+      "source": "KiCad 10.0.0 bundle symbols/power.kicad_sym",
+      "source_sha256": "8113f8fe90853413603d619987cc744e33dc47ff27faac19a58d7caf8c334fd0",
+      "selected": [
+        "+12V",
+        "+3V3",
+        "+5V",
+        "GND",
+        "PWR_FLAG"
+      ],
+      "transformation": "exact symbol subset",
+      "sha256": "bfb87ddfa36058fec08b9d1868bf4e142010a59e70904627f3652a6645ad8bb2"
+    },
+    {
+      "path": "libraries/footprints/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+      "source_sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "887911fa8f4031976b436c3c2e54f462efaf4b9d630fcc78938371965fd0327d"
+    },
+    {
+      "path": "libraries/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "source_sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "7cd3bc99df5431cc7f97e94d946c2ad7c2602790bd699405f09e8bb194ab223a"
+    },
+    {
+      "path": "libraries/footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "source_sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "46561f5c07a5ca58af76bac6c6dee9322db18d30f25e40cdb346553bb336896a"
+    },
+    {
+      "path": "libraries/footprints/Connector_JST.pretty/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_JST.pretty/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.kicad_mod",
+      "source_sha256": "dd59286748b9a6fa9174237072608f811cf3169dddf00eab54a5c196fcb6f7e8",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "1e8585f9f214a1e336d215aab5fbade6c924997a6e8f91e985bf89f07bc954d6"
+    },
+    {
+      "path": "libraries/footprints/Connector_JST.pretty/JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_JST.pretty/JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical.kicad_mod",
+      "source_sha256": "f5488d79bbafc8c929bcfacf8e960e81dcfc126c598e03083de317607937b58e",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "941b40dc513fda8b9bf20a70ea5f8e97f64eb4cf2b798e19592e47908ce5cf8c"
+    },
+    {
+      "path": "libraries/footprints/Connector_JST.pretty/JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_JST.pretty/JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical.kicad_mod",
+      "source_sha256": "a23bf528c26138977df0dbbd2178aef8b61b49a1755374319c4e7ff27b770ee4",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "ce396a64857703ce06e4735475abc4e2e10d82129b11ecfcf8ea57fd35cd19e9"
+    },
+    {
+      "path": "libraries/footprints/Connector_Molex.pretty/Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_Molex.pretty/Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical.kicad_mod",
+      "source_sha256": "f8cc1a00efb00f4c770f8014243699576954f11d725a0f7f5a52a461d0d6aa70",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "b8633abf6e0fd9d73fe8ad15f19b4b9adf63b25aa3a723ef25771fe3cb5a1268"
+    },
+    {
+      "path": "libraries/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod",
+      "source_sha256": "5301303268f72ba9cc94b7fdbac355951933e6854272ce8d300b679b86b5d45d",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "a64566b73ee994681c00118a02f656ed028294cf63e18e3dd70b88ec8bcb13bc"
+    },
+    {
+      "path": "libraries/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x03_P2.54mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x03_P2.54mm_Vertical.kicad_mod",
+      "source_sha256": "e5f24b6fea852f86171042806da48490229c9c8025b6d266b8cad6485b26e79f",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "81d5fbb8bfcf31819cd43f50c52d7dff3817974e565c833e52ac08ed6fdb9223"
+    },
+    {
+      "path": "libraries/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x20_P2.54mm_Vertical.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x20_P2.54mm_Vertical.kicad_mod",
+      "source_sha256": "a48bc586f3c2cad420273c1ae750874fd9604c47ea97d22f20fddf1f4d6b810b",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "1b239bb8cfe839fb7abb40260031a0596d6dac39810b0a4514da680c096bcddb"
+    },
+    {
+      "path": "libraries/footprints/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Diode_SMD.pretty/D_SOD-123.kicad_mod",
+      "source_sha256": "fd16785935b01254e1076f490e12f0f096da73cf087adefce51225585c62557a",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "120a7617acb20d76b09ff3629a5213e2698deff4c088ae5757aec6ddde586df7"
+    },
+    {
+      "path": "libraries/footprints/Inductor_SMD.pretty/L_Bourns_SRP5030T.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Inductor_SMD.pretty/L_Bourns_SRP5030T.kicad_mod",
+      "source_sha256": "ae5eba5b3e06bf10ab405120318a6791981474ffadb9da00c23569b349aaab37",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "6fb186f53bc65b87ede9c0f2e81be3a66f39ed8310b0f58455d2e79a2453fbea"
+    },
+    {
+      "path": "libraries/footprints/MountingHole.pretty/MountingHole_2.7mm_M2.5.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/MountingHole.pretty/MountingHole_2.7mm_M2.5.kicad_mod",
+      "source_sha256": "d28d0215a45e6dd7c7ea0a27ffc55c41e75cd87ce37ab43b84c6cbe6abfe67d8",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "4d6ba03a1e6bf76f12a54e16ed45d509ea4d9e9d6dbe3b658ebba993c3b1183e"
+    },
+    {
+      "path": "libraries/footprints/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "source_sha256": "074ecb2092b24fa4b4b9cdd7c926fc587b0d7d6d21e7341e57935fd42d36894f",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "775f0e44167a301ec549daeea221ceec68f4d6ab634837d5ce80b3f908a1c3b7"
+    },
+    {
+      "path": "libraries/footprints/Package_SO.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_SO.pretty/TSSOP-16_4.4x5mm_P0.65mm.kicad_mod",
+      "source_sha256": "fbac79fc5f310754726589d67071a422c429216f843ecd6013bbe2e6a49e7064",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "68b319fec04086962d27c9d7afea7e0401abc02e2a54a8ae808d5ea9e9350285"
+    },
+    {
+      "path": "libraries/footprints/Package_SO.pretty/VSSOP-8_2.3x2mm_P0.5mm.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_SO.pretty/VSSOP-8_2.3x2mm_P0.5mm.kicad_mod",
+      "source_sha256": "dca72da69de3263affb64fd1abd218db3cf30ff727c784b3f02c8c588a2875a8",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "019244c16e4b470bdde78b00221f763610f87cb9dfb1d9d0f86ee662247446a9"
+    },
+    {
+      "path": "libraries/footprints/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_TO_SOT_SMD.pretty/SOT-23.kicad_mod",
+      "source_sha256": "0d88c86c1b6d8c1aae4aa8c09386264c089d4451a128b6ccd63ed253f4300b15",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "ba60a13eb69c31b79465d09fa64530da75e57c6197113a31475e4e361b7b3091"
+    },
+    {
+      "path": "libraries/footprints/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+      "source_sha256": "455a3f7c3e5eb5b8847eaa5df23e18651e78ab9f75afd09a0883758a0d901761",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "812b568b71a611a71c7930a636a90e32181743d58a78bc496b17b4842311e072"
+    },
+    {
+      "path": "libraries/footprints/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_TO_SOT_SMD.pretty/SOT-23-6.kicad_mod",
+      "source_sha256": "f341c73aac9dcb553456f68bf3fee3d26eb14acf6d8a1cae82b50418fe1d71ca",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "efc4ed4528959c1d36bfdcc3ddc05c5f4c21856ffeb960dee6d27452553a02f0"
+    },
+    {
+      "path": "libraries/footprints/Package_TO_SOT_SMD.pretty/TSOT-23-6.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Package_TO_SOT_SMD.pretty/TSOT-23-6.kicad_mod",
+      "source_sha256": "2b3e097508a6979b828ca1125470c9edb557dced151630c94ad579b9b0e83442",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "e2ab3eee85e2c9dd2fb05320dd3fcb6737fc00d746af4a38fc32d49d07d21ffa"
+    },
+    {
+      "path": "libraries/footprints/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+      "source_sha256": "e05c7605248c220836f642ed1f526133edf0374acdfd5bb2631e58b4e377acfb",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "a8b2581bbfbd141f727145b5f0635ace73b321a6a3361dcfdcdbd95f41ac74ca"
+    },
+    {
+      "path": "libraries/footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod",
+      "source": "KiCad 10.0.0 bundle footprints/TestPoint.pretty/TestPoint_Pad_D1.5mm.kicad_mod",
+      "source_sha256": "d7ae230b69d8c3dad5082515a51aac9e4840360c8f4324a00673353676d43042",
+      "transformation": "optional 3D references omitted, no substituted models",
+      "sha256": "f47fb28a42af29945d87ea35321d429e3f950219a99fd4f918327ceb6188e47e"
+    }
+  ],
+  "symbol_basis": {
+    "Transistor_FET:IRF7404": "KiCad SO-8 P-MOSFET sibling; identical S1-3/G4/D5-8 numbering; no exact AO4407A symbol in KiCad 10",
+    "Regulator_Linear:TLV70033_SOT23-5": "KiCad DBV LDO sibling; identical IN1/GND2/EN3/NC4/OUT5; no TPS709 symbol in KiCad 10",
+    "74xGxx:74AUP1G74": "KiCad DCU single D flip-flop sibling; identical CLK1/D2/~Q3/GND4/Q5/~CLR6/~PRE7/VCC8; no 74LVC1G74 symbol in KiCad 10",
+    "Power_Management:TPS22917DBV": "KiCad DBV load-switch sibling; identical VIN1/GND2/ON3/CT4/QOD5/VOUT6; no TPS22918 symbol in KiCad 10"
+  },
+  "optional_3d_omitted": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_KK-254_AE-6410-03A_1x03_P2.54mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_2x20_P2.54mm_Vertical.step",
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step",
+    "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Bourns_SRP5030T.step",
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step",
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-16_4.4x5mm_P0.65mm.step",
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-8_2.3x2mm_P0.5mm.step",
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step",
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TSOT-23-6.step",
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+  ]
+}

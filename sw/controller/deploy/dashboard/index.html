@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllSky Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #07090f; --panel: #0f1420; --panel2: #141b2b; --line: #222c42; --text: #d8dee9; --muted: #7d889e;
+    --accent: #6cb6ff; --ok: #4fd18b; --warn: #f2b84b; --bad: #ff6464;
+    --c1: #6cb6ff; --c2: #b48cff; --c3: #4fd18b; --c4: #f2b84b; --c5: #ff8a65;
+    --grid: rgba(255,255,255,.06);
+  }
+  body.night {
+    --bg: #000; --panel: #0d0000; --panel2: #140000; --line: #2a0505; --text: #d23030; --muted: #8a1d1d;
+    --accent: #ff3b3b; --ok: #c42a2a; --warn: #e03a3a; --bad: #ff5050;
+    --c1: #ff4040; --c2: #c02828; --c3: #e05050; --c4: #a01818; --c5: #ff6060; --grid: rgba(255,40,40,.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 16px;
+           border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  h1 { font-size: 17px; margin: 0; letter-spacing: .04em; font-weight: 600; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .clock { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .pill { padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel);
+          font-size: 12px; white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+  .pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .pill.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 50%, transparent); }
+  button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+           border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  main { padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+         max-width: 1700px; margin: 0 auto; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 10px;
+             font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .sky img { width: 100%; display: block; border-radius: 10px; background: #000; aspect-ratio: 16/9; object-fit: contain; }
+  body.night .sky img { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(.8); }
+  .tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .tile { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .tile .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .tile .v small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+  .tile .s { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tile.ok .v { color: var(--ok); } .tile.warn .v { color: var(--warn); } .tile.bad .v { color: var(--bad); }
+  .charts { grid-column: 1 / -1; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  @media (max-width: 520px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+  .chartbox { position: relative; height: 230px; }
+  .wide { grid-column: 1 / -1; }
+  .keo { width: 100%; height: 180px; object-fit: fill; display: block; border-radius: 8px; background: #000; }
+  body.night .keo, body.night .gallery img { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(.8); }
+  .keolinks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .keolinks a { font-size: 12px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px;
+                text-decoration: none; background: var(--panel2); }
+  .gallery { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .gallery a { display: block; text-decoration: none; color: var(--muted); font-size: 12px; }
+  .gallery img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: #000;
+                 border: 1px solid var(--line); }
+  .gallery .empty { color: var(--muted); }
+  .stale { display: none; grid-column: 1 / -1; background: color-mix(in srgb, var(--bad) 15%, var(--panel));
+           border: 1px solid var(--bad); color: var(--bad); border-radius: 12px; padding: 10px 14px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 16px 20px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ALLSKY <span>dashboard</span></h1>
+  <a href="archive.html">Night archive →</a>
+  <div class="clock" id="clock">–</div>
+  <div class="pills" id="pills"></div>
+  <div>
+    <button data-h="6">6 h</button><button data-h="24" class="on">24 h</button><button data-h="48">48 h</button>
+    <button id="night" title="Red night mode">☾ Night</button>
+  </div>
+</header>
+
+<main>
+  <div class="stale" id="stale">Controller data is stale: allsky-controller hasn't updated for over a minute.</div>
+
+  <section class="card sky">
+    <h2><span>Live sky</span><span id="imgtime">–</span></h2>
+    <a href="/indi-allsky/" title="Open indi-allsky"><img id="sky" alt="Latest all-sky image"></a>
+  </section>
+
+  <section class="card">
+    <h2><span>Now</span><span id="age">–</span></h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="card wide">
+    <h2><span>Keogram · tonight, live</span><span id="keotime">–</span></h2>
+    <img id="keo" class="keo" alt="Realtime keogram">
+    <div class="keolinks" id="keolinks"></div>
+  </section>
+
+  <section class="card wide">
+    <h2><span>Meteors &amp; trails · last 24 h</span><span id="metcount">–</span></h2>
+    <div class="gallery" id="meteors"><div class="empty">No detections yet.</div></div>
+  </section>
+
+  <div class="charts">
+    <section class="card"><h2>Temperature &amp; dew point</h2><div class="chartbox"><canvas id="cTemp"></canvas></div></section>
+    <section class="card"><h2>Dome dew margin</h2><div class="chartbox"><canvas id="cMargin"></canvas></div></section>
+    <section class="card"><h2>Humidity</h2><div class="chartbox"><canvas id="cRh"></canvas></div></section>
+    <section class="card"><h2>Sky brightness (TSL2591 estimate)</h2><div class="chartbox"><canvas id="cSky"></canvas></div></section>
+    <section class="card"><h2>IR sky temperature (GY-906)</h2><div class="chartbox"><canvas id="cIr"></canvas></div></section>
+    <section class="card"><h2>Fan &amp; Pi CPU</h2><div class="chartbox"><canvas id="cFan"></canvas></div></section>
+  </div>
+</main>
+<footer>allsky-controller · data every 10 s, history every minute · <a href="/indi-allsky/">indi-allsky</a></footer>
+
+<script>
+const IMG = "/indi-allsky/images/latest.jpg";
+let hours = 24, hist = [], state = null, charts = {};
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : Number(v).toFixed(d);
+function store(k, v) { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+// ---------- night mode ----------
+function setNight(on) {
+  document.body.classList.toggle("night", on);
+  $("night").classList.toggle("on", on);
+  store("allsky-night", on ? "1" : "0");
+  Object.values(charts).forEach(c => c.destroy()); charts = {}; drawCharts();
+}
+$("night").onclick = () => setNight(!document.body.classList.contains("night"));
+
+// ---------- range ----------
+document.querySelectorAll("button[data-h]").forEach(b => b.onclick = () => {
+  hours = +b.dataset.h; store("allsky-hours", String(hours));
+  document.querySelectorAll("button[data-h]").forEach(x => x.classList.toggle("on", x === b));
+  drawCharts();
+});
+
+// ---------- tiles ----------
+function tile(k, v, unit, sub, cls = "") {
+  return `<div class="tile ${cls}"><div class="k">${k}</div><div class="v">${v}<small>${unit}</small></div>` +
+         `<div class="s">${sub}</div></div>`;
+}
+function marginClass(m) { return m === null ? "" : m < 2 ? "bad" : m < 5 ? "warn" : "ok"; }
+function sqmText(m) {
+  if (m === null) return "–";
+  return m >= 21 ? "dark sky" : m >= 19 ? "suburban" : m >= 17 ? "bright / moon" : m >= 10 ? "twilight" : "daylight";
+}
+function irText(d) {  // sky - sensor body; rough, uncalibrated thresholds
+  if (d === null) return "–";
+  return d <= -20 ? "clear" : d <= -10 ? "some cloud" : "cloudy";
+}
+function renderState() {
+  if (!state) return;
+  const s = state.sensors, o = state.outputs;
+  const ageS = Date.now() / 1000 - state.unix;
+  $("age").textContent = ageS < 90 ? `${Math.round(ageS)} s ago` : `${Math.round(ageS / 60)} min ago`;
+  $("stale").style.display = ageS > 60 ? "block" : "none";
+  const sun = state.sun_alt_deg;
+  $("tiles").innerHTML = [
+    tile("Dome", fmt(s.dome_temp), "°C", `${fmt(s.dome_rh, 0)} % RH · dew ${fmt(s.dome_dew)} °C`),
+    tile("Dew margin", fmt(state.dew_margin), "K", "dome temp − dew point", marginClass(state.dew_margin)),
+    tile("Outside", fmt(s.air_temp), "°C", `${fmt(s.air_rh, 0)} % RH · dew ${fmt(s.air_dew)} °C`),
+    tile("Sky", fmt(state.sky_sqm, 2), "mag", `${sqmText(state.sky_sqm)} · ${fmt(s.sky_lux, 3)} lux`),
+    tile("IR sky", fmt(s.ir_sky), "°C", `${irText(state.ir_delta)} · sky − sensor ${fmt(state.ir_delta)} K`),
+    tile("Lightning", fmt(s.lightning_count, 0), "/15 min", s.lightning_km === null ? "no strike in range" :
+         `last ${fmt(s.lightning_km, 0)} km`, s.lightning_count > 0 ? "warn" : ""),
+    tile("Sun", fmt(sun, 0), "°", sun === null ? "–" : sun > 0 ? "day" : sun > -6 ? "civil twilight" :
+         sun > -12 ? "nautical twilight" : sun > -18 ? "astronomical twilight" : "night"),
+    tile("Fan", o.fan_on ? fmt(state.fan_rpm, 0) : "off", o.fan_on ? "rpm" : "", `rule: ${state.sources.fan}`,
+         state.alarms.includes("fan_no_rpm") ? "bad" : ""),
+    tile("Pi CPU", fmt(state.cpu_temp_c), "°C", `heater ${state.sources.heater === "disabled" ? "not fitted" : fmt(o.heater_duty, 0) + " %"}`),
+  ].join("");
+  const pills = [];
+  pills.push(ageS > 60 ? ["bad", "controller stale"] : ["ok", "controller live"]);
+  pills.push(state.heartbeat ? ["ok", "watchdog fed"] : ["bad", "watchdog not fed"]);
+  state.alarms.forEach(a => pills.push(["warn", a.replaceAll("_", " ")]));
+  Object.keys(state.overrides || {}).forEach(k => pills.push(["warn", `override: ${k}`]));
+  $("pills").innerHTML = pills.map(([c, t]) => `<span class="pill ${c}">${t}</span>`).join("");
+}
+
+// ---------- charts ----------
+function series(key) {
+  const from = Date.now() / 1000 - hours * 3600;
+  return hist.filter(p => p.t >= from).map(p => ({ x: p.t * 1000, y: p[key] }));
+}
+function ds(label, key, color, extra = {}) {
+  return { label, data: series(key), borderColor: color, backgroundColor: color, borderWidth: 1.8,
+           pointRadius: 0, tension: .25, spanGaps: false, ...extra };
+}
+function baseOpts(extraScales = {}) {
+  const grid = { color: css("--grid") }, ticks = { color: css("--muted") };
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false, parsing: false, normalized: true,
+    interaction: { mode: "index", intersect: false },
+    plugins: { legend: { labels: { color: css("--text"), boxWidth: 10, boxHeight: 2 } },
+               tooltip: { callbacks: { title: it => new Date(it[0].parsed.x).toLocaleString() } } },
+    scales: {
+      x: { type: "linear", grid, ticks: { ...ticks, maxTicksLimit: 8,
+           callback: v => new Date(v).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) } },
+      y: { grid, ticks }, ...extraScales },
+  };
+}
+function chart(id, datasets, opts) {
+  if (charts[id]) { charts[id].data.datasets.forEach((d, i) => d.data = datasets[i].data); charts[id].update("none"); return; }
+  charts[id] = new Chart($(id), { type: "line", data: { datasets }, options: opts });
+}
+function drawCharts() {
+  if (!window.Chart) return;
+  chart("cTemp", [ds("Dome", "dt", css("--c1")), ds("Dome dew", "dd", css("--c1"), { borderDash: [5, 4] }),
+                  ds("Outside", "at", css("--c4")), ds("Outside dew", "ad", css("--c4"), { borderDash: [5, 4] })],
+        baseOpts());
+  const mo = baseOpts();
+  mo.scales.y.suggestedMin = 0;
+  chart("cMargin", [ds("Margin", "dm", css("--c3"), { fill: { target: { value: 2 }, below: css("--bad") + "55",
+                     above: css("--c3") + "22" } })], mo);
+  chart("cRh", [ds("Dome", "drh", css("--c1")), ds("Outside", "arh", css("--c4"))],
+        (() => { const o = baseOpts(); o.scales.y.min = 0; o.scales.y.max = 100; return o; })());
+  const so = baseOpts(); so.scales.y.reverse = true;
+  chart("cSky", [ds("mag/arcsec²", "sqm", css("--c2"))], so);
+  chart("cIr", [ds("Sky °C", "ir", css("--c2")), ds("Sky − sensor K", "ird", css("--c4"), { borderDash: [5, 4] })],
+        baseOpts());
+  chart("cFan", [ds("Fan rpm", "rpm", css("--c3")), ds("CPU °C", "cpu", css("--c5"), { yAxisID: "y2" })],
+        baseOpts({ y2: { position: "right", grid: { display: false }, ticks: { color: css("--muted") } } }));
+}
+
+// ---------- data ----------
+async function getJSON(u) { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw r.status; return r.json(); }
+async function pollState() { try { state = await getJSON("state.json"); } catch (e) { state = state; } renderState(); }
+async function pollHistory() { try { hist = (await getJSON("history.json")).points || []; drawCharts(); } catch (e) {} }
+async function pollImage() {
+  const img = new Image(), u = IMG + "?t=" + Date.now();
+  img.onload = () => { $("sky").src = u; };
+  img.src = u;
+  try {
+    const r = await fetch(IMG, { method: "HEAD", cache: "no-store" });
+    const lm = r.headers.get("Last-Modified");
+    $("imgtime").textContent = lm ? new Date(lm).toLocaleTimeString() : "–";
+  } catch (e) {}
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function pollEvents() {
+  let ev;
+  try { ev = await getJSON("events.json"); } catch (e) { return; }
+  const rk = ev.realtime_keogram;
+  if (rk) {
+    const u = rk.url + "?t=" + rk.mtime;
+    if ($("keo").dataset.u !== u) { $("keo").src = u; $("keo").dataset.u = u; }
+    $("keotime").textContent = "updated " + new Date(rk.mtime * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+  $("keolinks").innerHTML = (ev.keograms || []).map(k =>
+    `<a href="${esc(k.url)}" target="_blank">${esc(k.date)} ${k.night ? "night" : "day"}</a>`).join("") +
+    `<a href="archive.html">all nights, timelapses →</a>`;
+  const d = ev.detections_24h || { frames: 0, lines: 0 };
+  $("metcount").textContent = `${d.frames} frames · ${d.lines} lines`;
+  $("meteors").innerHTML = (ev.detections || []).length ? ev.detections.map(m =>
+    `<a href="${esc(m.url)}" target="_blank"><img loading="lazy" src="${esc(m.url)}" alt="">` +
+    `${esc(m.time.slice(11, 16))} · ${m.lines} line${m.lines > 1 ? "s" : ""}</a>`).join("")
+    : `<div class="empty">No detections in the last 24 h.</div>`;
+}
+setInterval(() => { $("clock").textContent = new Date().toLocaleString(); renderState(); }, 1000);
+
+const h0 = +(load("allsky-hours") || 24);
+document.querySelector(`button[data-h="${h0}"]`)?.click();
+if (load("allsky-night") === "1") setNight(true);
+pollState(); pollHistory(); pollImage(); pollEvents();
+setInterval(pollState, 10000); setInterval(pollHistory, 60000); setInterval(pollImage, 30000);
+setInterval(pollEvents, 60000);
+</script>
+</body>
+</html>
